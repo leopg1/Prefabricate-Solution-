@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+/* Fonts (Archivo, Inter, Fraunces) loaded via <link> in Base.astro head */
+
+@theme {
+  /* Surfaces — warm mineral neutrals, never pure black/white */
+  --color-paper: oklch(0.972 0.006 80);
+  --color-mineral: oklch(0.928 0.012 82);
+  --color-mineral-2: oklch(0.895 0.014 80);
+  --color-ink: oklch(0.205 0.012 75);
+  --color-ink-deep: oklch(0.155 0.010 75);
+
+  /* Text */
+  --color-text: oklch(0.255 0.012 65);
+  --color-muted: oklch(0.475 0.012 65);
+  --color-on-dark: oklch(0.930 0.008 80);
+  --color-on-dark-muted: oklch(0.720 0.010 78);
+
+  /* Lines */
+  --color-line: oklch(0.860 0.010 80);
+  --color-line-dark: oklch(0.320 0.010 75);
+
+  /* Accent — bronze / copper, used sparingly */
+  --color-bronze: oklch(0.565 0.092 55);
+  --color-bronze-deep: oklch(0.485 0.090 50);
+  --color-bronze-soft: oklch(0.640 0.070 58);
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", monospace;
+
+  --ease-out-quint: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Anchored sections must clear the sticky header (~72px) when jumped to */
+:where(section[id]) {
+  scroll-margin-top: 84px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-bronze);
+  color: var(--color-paper);
+}
+
+/* Component classes live in @layer components so Tailwind utilities
+   (display, spacing, etc.) can always override them — e.g. `hidden`,
+   `lg:inline-flex` must win over `.btn { display: inline-flex }`. */
+@layer components {
+
+/* Display headings: industrial, tight, uppercase by default for big scales */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Section eyebrow: monospace number + spaced uppercase label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) {
+  .eyebrow { font-size: 0.75rem; letter-spacing: 0.18em; }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease-out-quint), transform 0.7s var(--ease-out-quint);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.reveal[data-delay="1"] { transition-delay: 0.08s; }
+.reveal[data-delay="2"] { transition-delay: 0.16s; }
+.reveal[data-delay="3"] { transition-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* Media hover */
+.media-zoom { overflow: hidden; }
+.media-zoom img {
+  transition: transform 0.9s var(--ease-out-quint), filter 0.9s var(--ease-out-quint);
+}
+.media-zoom:hover img {
+  transform: scale(1.04);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.6rem;
+  border-radius: 4px;
+  line-height: 1;
+  transition: transform 0.4s var(--ease-out-quint), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background-color: var(--color-bronze);
+  color: oklch(0.985 0.004 80);
+}
+.btn-primary:hover { background-color: var(--color-bronze-deep); }
+
+.btn-outline {
+  border: 1px solid var(--color-line);
+  color: var(--color-text);
+}
+.btn-outline:hover { border-color: var(--color-text); }
+
+.btn-outline-dark {
+  border: 1px solid var(--color-line-dark);
+  color: var(--color-on-dark);
+}
+.btn-outline-dark:hover {
+  border-color: var(--color-on-dark);
+  background-color: oklch(1 0 0 / 0.04);
+}
+
+/* Animated underline link */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out-quint);
+}
+.link-underline:hover::after { transform: scaleX(1); }
+
+/* Thin top hairline used on dark sections */
+.rule-bronze {
+  height: 1px;
+  width: 3.5rem;
+  background-color: var(--color-bronze);
+}
+
+/* Scroll progress bar (top of viewport) */
+.scroll-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  height: 2px;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--color-bronze-deep), var(--color-bronze-soft));
+  z-index: 60;
+  will-change: transform;
+}
+
+}
+/* end @layer components */
+
+/* ---- Entrance animations ---- */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes hero-zoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+/* Hero on-load stagger — runs immediately, no observer needed */
+.hero-anim {
+  opacity: 0;
+  animation: fade-up 0.85s var(--ease-out-quint) forwards;
+}
+.hero-anim[data-i="0"] { animation-delay: 0.05s; }
+.hero-anim[data-i="1"] { animation-delay: 0.16s; }
+.hero-anim[data-i="2"] { animation-delay: 0.27s; }
+.hero-anim[data-i="3"] { animation-delay: 0.38s; }
+.hero-anim[data-i="4"] { animation-delay: 0.5s; }
+
+.hero-bg-zoom {
+  animation: hero-zoom 1.6s var(--ease-out-quint) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-anim { opacity: 1; animation: none; }
+  .hero-bg-zoom { animation: none; }
+  .scroll-progress { display: none; }
+}

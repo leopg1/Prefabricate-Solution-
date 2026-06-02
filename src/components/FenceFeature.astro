@@ -1,0 +1,75 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+import { whatsappLink } from "../data/site";
+
+const rows = [
+  { crit: "Durabilitate", prefab: "Rezistă zeci de ani la îngheț și ploaie", other: "Lemnul putrezește, plasa ruginește" },
+  { crit: "Montaj", prefab: "Panouri pe stâlpi, gata în câteva zile", other: "Manoperă lungă, fundație complicată" },
+  { crit: "Întreținere", prefab: "Practic zero, fără vopsit", other: "Vopsire și reparații periodice" },
+  { crit: "Aspect", prefab: "Textură de piatră, top decorativ", other: "Uniform, fără personalitate" },
+  { crit: "Cost în timp", prefab: "O investiție unică", other: "Cheltuieli repetate an de an" },
+];
+---
+
+<section id="garduri" class="relative overflow-hidden bg-[var(--color-ink)] py-[clamp(3.5rem,8vw,7.5rem)]">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <div class="grid items-start gap-x-14 gap-y-8 sm:gap-y-10 lg:grid-cols-2 lg:gap-y-10">
+      <!-- A: intro (mobile order 1 · desktop top-right) -->
+      <div class="reveal lg:col-start-2 lg:row-start-1">
+        <SectionLabel num="03" label="Garduri prefabricate" dark />
+        <h2 class="font-display mt-5 text-[clamp(1.9rem,4.4vw,3.2rem)] font-extrabold uppercase leading-[1.05] tracking-[-0.02em] text-[var(--color-on-dark)] sm:mt-6">
+          Un gard pe care îl<br class="hidden sm:block" /> montezi o dată.
+        </h2>
+        <p class="mt-5 max-w-[34rem] text-[1rem] leading-[1.7] text-[var(--color-on-dark-muted)] sm:mt-6">
+          Gardul prefabricat din beton vibrat îmbină rezistența unui zid cu aspectul pietrei
+          naturale. Se montează rapid pe stâlpi proprii și nu îți mai cere atenție sezon după sezon.
+        </p>
+      </div>
+
+      <!-- B: image (mobile order 2 · desktop left, spans both rows) -->
+      <figure class="reveal media-zoom relative lg:col-start-1 lg:row-span-2 lg:row-start-1" data-delay="1">
+        <img
+          src="/images/gard-gri-piatra.png"
+          alt="Gard prefabricat din beton gri cu textură de piatră și panou decorativ, montat pe teren în pantă"
+          class="aspect-[4/3] w-full rounded-[4px] object-cover lg:h-full lg:aspect-auto"
+          loading="lazy"
+        />
+        <figcaption class="absolute left-4 top-4 bg-[var(--color-ink-deep)]/85 px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-[var(--color-on-dark-muted)]">
+          Lucrare reală · gard montat
+        </figcaption>
+      </figure>
+
+      <!-- C: comparison + CTA (mobile order 3 · desktop bottom-right) -->
+      <div class="reveal lg:col-start-2 lg:row-start-2" data-delay="2">
+        <!-- Desktop table header -->
+        <div class="hidden overflow-hidden rounded-t-[5px] border border-b-0 border-[var(--color-line-dark)] sm:grid sm:grid-cols-[1fr_1.2fr_1.2fr] sm:bg-[var(--color-ink-deep)] sm:text-[0.72rem] sm:font-semibold sm:uppercase sm:tracking-wider sm:text-[var(--color-on-dark-muted)]">
+          <span class="p-3"></span>
+          <span class="p-3 text-[var(--color-bronze-soft)]">Gard prefabricat</span>
+          <span class="border-l border-[var(--color-line-dark)] p-3">Soluții clasice</span>
+        </div>
+
+        <!-- Rows: stacked cards on mobile, table grid on desktop -->
+        <div class="overflow-hidden rounded-[5px] border border-[var(--color-line-dark)] sm:rounded-t-none">
+          {rows.map((r, i) => (
+            <div class={`${i > 0 ? "border-t border-[var(--color-line-dark)]" : ""} p-4 sm:grid sm:grid-cols-[1fr_1.2fr_1.2fr] sm:gap-0 sm:p-0 sm:text-[0.84rem]`}>
+              <span class="font-display text-[0.95rem] font-semibold text-[var(--color-on-dark)] sm:p-3 sm:text-[0.84rem]">{r.crit}</span>
+              <span class="mt-2 flex items-start gap-1.5 text-[0.9rem] text-[var(--color-on-dark-muted)] sm:mt-0 sm:p-3 sm:text-[0.84rem]">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--color-bronze-soft)" stroke-width="3" class="mt-1 shrink-0" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                {r.prefab}
+              </span>
+              <span class="mt-1.5 flex items-start gap-1.5 text-[0.88rem] text-[var(--color-on-dark-muted)]/65 sm:mt-0 sm:border-l sm:border-[var(--color-line-dark)] sm:p-3 sm:text-[0.84rem]">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="mt-1 shrink-0 opacity-50" aria-hidden="true"><path d="M5 12h14"/></svg>
+                {r.other}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <a href={whatsappLink("gard prefabricat cu montaj")} target="_blank" rel="noopener" class="btn btn-primary mt-7 w-full sm:w-auto">
+          Cere ofertă pentru gard
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

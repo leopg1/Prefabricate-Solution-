@@ -1,0 +1,68 @@
+---
+import { site } from "../data/site";
+
+const cols = [
+  {
+    title: "Produse",
+    links: [
+      { label: "Gard prefabricat", href: "#garduri" },
+      { label: "Coame și capace", href: "#produse" },
+      { label: "Pavaj 3D", href: "#pavaj" },
+      { label: "Piatră decorativă", href: "#pavaj" },
+      { label: "Monumente funerare", href: "#monumente" },
+    ],
+  },
+  {
+    title: "Firmă",
+    links: [
+      { label: "Despre noi", href: "#despre" },
+      { label: "De ce Prefabsolution", href: "#de-ce-noi" },
+      { label: "Transport și montaj", href: "#transport" },
+      { label: "Galerie", href: "#galerie" },
+      { label: "Contact", href: "#contact" },
+    ],
+  },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-[var(--color-ink-deep)] pt-16">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <div class="grid grid-cols-1 gap-10 border-b border-[var(--color-line-dark)] pb-12 md:grid-cols-12">
+      <!-- Brand -->
+      <div class="md:col-span-5">
+        <a href="#top" class="flex items-center gap-2.5" aria-label="Prefabsolution">
+          <span class="flex h-8 w-8 items-center justify-center rounded-[5px] bg-[var(--color-bronze)]">
+            <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="5" y="8" width="9" height="6" rx="1" fill="#fff" opacity=".95"/><rect x="17" y="8" width="9" height="6" rx="1" fill="#fff" opacity=".55"/><rect x="5" y="17" width="9" height="6" rx="1" fill="#fff" opacity=".55"/><rect x="17" y="17" width="9" height="6" rx="1" fill="#fff" opacity=".95"/></svg>
+          </span>
+          <span class="font-display text-[1.12rem] font-extrabold tracking-tight text-[var(--color-on-dark)]">Prefab<span class="text-[var(--color-bronze-soft)]">solution</span></span>
+        </a>
+        <p class="mt-5 max-w-[26rem] text-[0.92rem] leading-relaxed text-[var(--color-on-dark-muted)]">
+          Prefabricate din beton vibrat și aditivat: garduri, pavaj, piatră decorativă și monumente
+          funerare. Producem, transportăm și montăm în toată țara.
+        </p>
+      </div>
+
+      {cols.map((c) => (
+        <nav class="md:col-span-3" aria-label={c.title}>
+          <p class="font-mono text-[0.72rem] uppercase tracking-wider text-[var(--color-on-dark-muted)]">{c.title}</p>
+          <ul class="mt-4 space-y-2.5">
+            {c.links.map((l) => (
+              <li><a href={l.href} class="link-underline text-[0.92rem] text-[var(--color-on-dark)]/85 hover:text-[var(--color-on-dark)]">{l.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+
+      <div class="md:col-span-1 md:col-start-12 md:justify-self-end">
+        <p class="font-mono text-[0.72rem] uppercase tracking-wider text-[var(--color-on-dark-muted)] md:text-right">Direct</p>
+        <a href={site.phoneHref} class="mt-4 block font-display text-[1.05rem] font-bold text-[var(--color-bronze-soft)] tabular-nums md:text-right">{site.phoneDisplay}</a>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 py-7 text-[0.8rem] text-[var(--color-on-dark-muted)] sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} Prefabsolution. Toate drepturile rezervate.</p>
+      <p>Producție · Transport · Montaj gard la cerere · România</p>
+    </div>
+  </div>
+</footer>

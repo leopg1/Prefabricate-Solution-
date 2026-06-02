@@ -1,0 +1,33 @@
+---
+import { site, whatsappLink } from "../data/site";
+---
+
+<section class="relative isolate overflow-hidden bg-[var(--color-ink-deep)]">
+  <!-- REAL: gard pe fundal, foarte estompat -->
+  <div class="absolute inset-0 -z-10">
+    <img src="/images/gard-decorativ-lung.png" alt="" aria-hidden="true" class="h-full w-full object-cover opacity-20" loading="lazy" />
+    <div class="absolute inset-0 bg-[var(--color-ink-deep)]/80"></div>
+  </div>
+
+  <div class="mx-auto max-w-[900px] px-5 py-[clamp(5rem,10vw,9rem)] text-center sm:px-8">
+    <p class="eyebrow reveal justify-center text-[var(--color-bronze-soft)]">
+      <span class="h-px w-7 bg-[var(--color-bronze)]"></span>
+      Hai să discutăm proiectul
+      <span class="h-px w-7 bg-[var(--color-bronze)]"></span>
+    </p>
+    <h2 class="font-display reveal mt-6 text-[clamp(2.2rem,5.6vw,4rem)] font-black uppercase leading-[0.98] tracking-[-0.025em] text-[var(--color-on-dark)]" data-delay="1">
+      Spune-ne ce ai de făcut.<br /> Îți spunem cum și cât.
+    </h2>
+    <p class="reveal mx-auto mt-6 max-w-[40rem] text-[1.05rem] leading-relaxed text-[var(--color-on-dark-muted)]" data-delay="2">
+      Fie că vrei un gard montat la cheie, pavaj pentru curte, piatră decorativă sau un monument,
+      primești o ofertă clară și un om care îți răspunde. Fără obligații.
+    </p>
+    <div class="reveal mt-10 flex flex-wrap justify-center gap-3.5" data-delay="3">
+      <a href={whatsappLink("")} target="_blank" rel="noopener" class="btn btn-primary">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.4 1.3-1.92 1.34-.49.04-.96.21-3.29-.69-2.77-1.09-4.55-3.91-4.69-4.09-.14-.18-1.13-1.5-1.13-2.86s.71-2.03.97-2.31c.24-.27.53-.34.71-.34l.51.01c.16.01.39-.06.61.47.24.55.79 1.91.86 2.05.07.14.12.3.02.48-.62 1.21-1.28 1.16-.95 1.73.49.84 1.08 1.39 1.86 1.95.63.46 1.15.6 1.33.69.18.09.41.07.56-.04.18-.13.7-.6.89-.83.21-.27.41-.21.68-.11.27.09 1.7.8 1.99.95.29.14.48.21.55.32.07.12.07.66-.17 1.34Z"/></svg>
+        Scrie pe WhatsApp
+      </a>
+      <a href={site.phoneHref} class="btn btn-outline-dark">Sună acum: {site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

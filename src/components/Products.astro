@@ -1,0 +1,113 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+import { whatsappLink } from "../data/site";
+
+const products = [
+  {
+    n: "01",
+    title: "Gard prefabricat",
+    img: "/images/gard-decorativ-lung.png",
+    alt: "Gard prefabricat din beton cu textură de piatră și panou decorativ arcuit",
+    desc: "Panouri din beton vibrat cu textură de piatră naturală și modele decorative în partea superioară. O împrejmuire solidă care arată îngrijit ani la rând.",
+    benefits: ["Aspect de piatră", "Montaj rapid", "Întreținere minimă"],
+    href: "#garduri",
+    cta: "Vezi detalii garduri",
+  },
+  {
+    n: "02",
+    title: "Coame, intervale și capace stâlpi",
+    img: "/images/capace-stalpi.png",
+    alt: "Capace și pălării din beton pentru stâlpi de gard, profile decorative",
+    desc: "Elementele care finisează corect un gard: coame pentru ziduri, intervale între panouri și pălării pentru stâlpi, care protejează betonul de apă și îngheț.",
+    benefits: ["Protejează stâlpii", "Profile decorative", "Finisaj curat"],
+    href: "#contact",
+    cta: "Cere ofertă",
+  },
+  {
+    n: "03",
+    title: "Pavaj 3D",
+    img: "/images/pavaj-placi.png",
+    alt: "Plăci de pavaj din beton stivuite, model 3D",
+    desc: "Plăci de beton pentru alei, curți și parcări, cu suprafață rezistentă la trafic pietonal și auto. Prindere fermă și aspect uniform după montaj.",
+    benefits: ["Rezistă la trafic", "Suprafață antiderapantă", "Model 3D"],
+    href: "#pavaj",
+    cta: "Vezi pavaj și piatră",
+  },
+  {
+    n: "04",
+    title: "Piatră decorativă travertin",
+    img: "/images/placare-piatra-casa.png",
+    alt: "Fațadă de casă placată cu piatră decorativă din beton, tip travertin",
+    desc: "Placaj decorativ cu aspect cald de travertin pentru fațade, soclu și pereți de interior. Se montează pe aproape orice suprafață și schimbă complet aspectul casei.",
+    benefits: ["Aspect natural", "Pentru fațade și interior", "Montaj versatil"],
+    href: "#pavaj",
+    cta: "Vezi pavaj și piatră",
+  },
+  {
+    n: "05",
+    title: "Piatră decorativă tip ZET",
+    img: "/images/piatra-zet-panou.png",
+    alt: "Panouri de piatră decorativă din beton, tip ZET, cu relief pronunțat",
+    desc: "Placaj cu relief pronunțat, ideal pentru fațade, garduri și soclu. Dă volum și textură suprafețelor și rezistă bine la intemperii.",
+    benefits: ["Relief pronunțat", "Fațade și soclu", "Rezistă la intemperii"],
+    href: "#pavaj",
+    cta: "Vezi pavaj și piatră",
+  },
+  {
+    n: "06",
+    title: "Monumente funerare",
+    img: "/images/monument-inger.png",
+    alt: "Monument funerar din praf de marmură cu înger și cruce, finisaj fin",
+    desc: "Lucrări din praf de marmură și mozaic, în diverse culori, executate cu grijă pentru detaliu. Le tratăm cu discreția și respectul pe care le merită.",
+    benefits: ["Praf de marmură", "Diverse culori", "Execuție îngrijită"],
+    href: "#monumente",
+    cta: "Detalii monumente",
+  },
+];
+---
+
+<section id="produse" class="bg-[var(--color-mineral)] py-[clamp(3.5rem,8vw,7.5rem)]">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-[34rem]">
+        <SectionLabel num="02" label="Gama de produse" />
+        <h2 class="font-display mt-6 text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--color-text)]">
+          Tot ce torni o dată<br class="hidden sm:block" /> și folosești o viață.
+        </h2>
+      </div>
+      <p class="max-w-[26rem] text-[0.98rem] leading-relaxed text-[var(--color-muted)]">
+        Șase categorii care acoperă împrejmuirea, amenajarea curții și lucrările speciale.
+        Toate produse în atelierul propriu, din același beton de încredere.
+      </p>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-px overflow-hidden rounded-[5px] border border-[var(--color-line)] bg-[var(--color-line)]">
+      {products.map((p, i) => (
+        <article class="reveal grid grid-cols-1 items-stretch bg-[var(--color-paper)] md:min-h-[24rem] md:grid-cols-2">
+          <figure class={`media-zoom relative aspect-[16/11] md:aspect-auto ${i % 2 === 1 ? "md:order-2" : ""}`}>
+            <img src={p.img} alt={p.alt} class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+          </figure>
+          <div class="flex flex-col justify-center gap-5 p-7 sm:p-10 md:p-12">
+            <div class="flex items-baseline gap-4">
+              <span class="font-mono text-sm font-semibold text-[var(--color-bronze)]">{p.n}</span>
+              <h3 class="font-display text-[1.5rem] font-bold leading-tight text-[var(--color-text)] sm:text-[1.75rem]">{p.title}</h3>
+            </div>
+            <p class="max-w-[34rem] text-[0.96rem] leading-relaxed text-[var(--color-muted)]">{p.desc}</p>
+            <ul class="flex flex-wrap gap-2.5">
+              {p.benefits.map((b) => (
+                <li class="flex items-center gap-1.5 border border-[var(--color-line)] px-3 py-1.5 text-[0.78rem] font-medium text-[var(--color-text)]">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--color-bronze)" stroke-width="3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                  {b}
+                </li>
+              ))}
+            </ul>
+            <div class="mt-1 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={p.href} class="link-underline font-display text-sm font-bold uppercase tracking-wide text-[var(--color-text)]">{p.cta}</a>
+              <a href={whatsappLink(p.title.toLowerCase())} target="_blank" rel="noopener" class="link-underline text-sm font-medium text-[var(--color-bronze-deep)]">Solicită preț</a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

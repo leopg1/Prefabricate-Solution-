@@ -1,0 +1,40 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+
+const reasons = [
+  { n: "01", t: "Beton care chiar rezistă", d: "Vibrat și aditivat pentru o structură densă, care ține piept înghețului, umezelii și anilor, fără să crape sau să se macine." },
+  { n: "02", t: "O singură firmă pentru tot", d: "Producem, transportăm și montăm. Nu alergi după trei furnizori și nu dai vina pe nimeni dacă ceva nu se potrivește." },
+  { n: "03", t: "Gamă care acoperă proiectul", d: "Gard, capace, pavaj, piatră decorativă și monumente. Tot ce ai nevoie pentru exterior, în același loc și același stil." },
+  { n: "04", t: "Aspect îngrijit, nu doar funcțional", d: "Texturi de piatră, muchii curate și finisaje atente. Lucrările noastre se văd bine și după ce trece noutatea." },
+  { n: "05", t: "Montaj făcut cum trebuie", d: "Echipă proprie care fixează gardul drept și solid. Te ocupi de altele cât ridicăm noi împrejmuirea." },
+  { n: "06", t: "Discuție serioasă, ofertă clară", d: "Îți spunem direct ce se poate și cât costă. Fără promisiuni umflate și fără surprize la final." },
+];
+---
+
+<section id="de-ce-noi" class="bg-[var(--color-paper)] py-[clamp(3.5rem,8vw,7.5rem)]">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <div class="reveal grid gap-x-14 gap-y-6 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <SectionLabel num="07" label="De ce Prefabsolution" />
+        <h2 class="font-display mt-6 text-[clamp(2rem,4.8vw,3.5rem)] font-extrabold uppercase leading-[1.0] tracking-[-0.02em] text-[var(--color-text)]">
+          Motive solide,<br /> ca produsele noastre.
+        </h2>
+      </div>
+      <p class="lg:col-span-4 lg:pb-2 text-[0.98rem] leading-relaxed text-[var(--color-muted)]">
+        Nu cerem să ne crezi pe cuvânt. Cerem să te uiți la ce livrăm și cum lucrăm.
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+      {reasons.map((r, i) => (
+        <div class="reveal flex gap-5 border-t border-[var(--color-line)] py-7" data-delay={String(i % 3)}>
+          <span class="font-mono text-sm font-semibold text-[var(--color-bronze)]">{r.n}</span>
+          <div>
+            <h3 class="font-display text-[1.18rem] font-bold leading-tight text-[var(--color-text)]">{r.t}</h3>
+            <p class="mt-2.5 text-[0.92rem] leading-relaxed text-[var(--color-muted)]">{r.d}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

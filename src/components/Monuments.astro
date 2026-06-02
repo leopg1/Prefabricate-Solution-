@@ -1,0 +1,51 @@
+---
+import { site } from "../data/site";
+---
+
+<section id="monumente" class="bg-[var(--color-mineral-2)] py-[clamp(3.5rem,8vw,7.5rem)]">
+  <div class="mx-auto max-w-[1100px] px-5 sm:px-8">
+    <div class="grid items-center gap-x-16 gap-y-8 md:grid-cols-2 md:gap-y-12">
+      <!-- REAL: monument funerar -->
+      <figure class="reveal media-zoom relative mx-auto w-full max-w-[16rem] sm:max-w-[22rem] md:max-w-[26rem]">
+        <img
+          src="/images/monument-inger.png"
+          alt="Monument funerar din praf de marmură, cu înger, cruce și inimă, finisaj fin"
+          class="aspect-[3/4] w-full rounded-[4px] object-cover"
+          loading="lazy"
+        />
+      </figure>
+
+      <div class="reveal" data-delay="1">
+        <p class="eyebrow text-[var(--color-muted)]">
+          <span class="text-[var(--color-bronze)] font-semibold">05</span>
+          <span class="h-px w-7 bg-[var(--color-bronze)] opacity-60"></span>
+          Monumente funerare
+        </p>
+
+        <h2 class="font-serif mt-7 text-[clamp(2rem,4.6vw,3.2rem)] font-normal leading-[1.08] text-[var(--color-text)]">
+          O lucrare făcută cu grijă, pentru o amintire care rămâne.
+        </h2>
+
+        <div class="mt-7 max-w-[34rem] space-y-4 font-serif text-[1.08rem] leading-relaxed text-[var(--color-muted)]">
+          <p>
+            Realizăm monumente funerare din praf de marmură și mozaic, în diverse culori, cu
+            finisaje fine și atenție la fiecare detaliu. Înțelegem că aici nu vorbim despre un
+            produs, ci despre o formă de respect.
+          </p>
+          <p>
+            De aceea lucrăm fără grabă și fără presiune. Ne spuneți ce vă doriți, vă arătăm
+            modele și culori, iar noi ne ocupăm de execuție cu discreția cuvenită.
+          </p>
+        </div>
+
+        <div class="mt-9 flex flex-col gap-4 border-t border-[var(--color-line)] pt-7 sm:flex-row sm:items-center sm:gap-8">
+          <a href={site.phoneHref} class="flex items-center gap-2.5 font-serif text-[1.05rem] text-[var(--color-text)]">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-bronze-deep)" stroke-width="1.8" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.36 1.86.7 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.27a2 2 0 0 1 2.11-.45c.88.34 1.8.57 2.74.7A2 2 0 0 1 22 16.92Z"/></svg>
+            <span>Vorbim în liniște: <span class="font-medium tabular-nums">{site.phoneDisplay}</span></span>
+          </a>
+          <a href="#galerie" class="link-underline font-serif text-[1.05rem] text-[var(--color-bronze-deep)]">Vezi modele realizate</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

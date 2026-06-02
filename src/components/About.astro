@@ -1,0 +1,58 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+
+const facts = [
+  { k: "Beton vibrat și aditivat", v: "Compactare densă pentru rezistență la îngheț, umezeală și timp." },
+  { k: "Gamă completă pentru exterior", v: "De la împrejmuiri și pavaj, la piatră decorativă și monumente." },
+  { k: "Producem, transportăm, montăm", v: "O singură firmă pentru tot proiectul, fără intermediari." },
+];
+---
+
+<section id="despre" class="bg-[var(--color-paper)] py-[clamp(3.5rem,8vw,7.5rem)]">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <div class="grid items-start gap-x-14 gap-y-10 lg:grid-cols-12">
+      <div class="reveal lg:col-span-7">
+        <SectionLabel num="01" label="Despre Prefabsolution" />
+        <h2 class="font-display mt-6 text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--color-text)]">
+          Producem beton care<br class="hidden sm:block" /> ține casa în picioare la<br class="hidden sm:block" /> exterior.
+        </h2>
+        <div class="mt-7 max-w-[40rem] space-y-4 text-[1.02rem] leading-relaxed text-[var(--color-muted)]">
+          <p>
+            Prefabsolution produce elemente din beton vibrat și aditivat pentru tot ce înseamnă
+            amenajarea exteriorului: împrejmuiri, alei, curți, placări decorative și monumente
+            funerare. Turnăm fiecare piesă în atelierul propriu, cu atenție la densitatea betonului
+            și la finisaj.
+          </p>
+          <p>
+            Nu lucrăm cu superlative, ci cu produse care se văd la fața locului: garduri cu aspect
+            de piatră naturală, pavaj cu prindere fermă, piatră decorativă curată pe muchii. Iar
+            când ai nevoie, ducem totul la adresa lucrării și montăm gardul cu echipa noastră.
+          </p>
+        </div>
+      </div>
+
+      <!-- REAL: hală / curte de producție -->
+      <figure class="reveal media-zoom relative lg:col-span-5" data-delay="1">
+        <img
+          src="/images/coame-intervale.png"
+          alt="Elemente prefabricate din beton stivuite în curtea de producție Prefabsolution"
+          class="aspect-[4/5] w-full rounded-[4px] object-cover"
+          loading="lazy"
+        />
+        <figcaption class="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 bg-gradient-to-t from-[var(--color-ink-deep)]/85 to-transparent p-5">
+          <span class="font-display text-sm font-semibold uppercase tracking-wide text-[var(--color-on-dark)]">Curtea de producție</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Fact strip — editorial, fără carduri identice -->
+    <dl class="reveal mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[4px] border border-[var(--color-line)] bg-[var(--color-line)] sm:mt-14 sm:grid-cols-3" data-delay="2">
+      {facts.map((f) => (
+        <div class="bg-[var(--color-paper)] p-6">
+          <dt class="font-display text-[1.02rem] font-bold text-[var(--color-text)]">{f.k}</dt>
+          <dd class="mt-2 text-[0.9rem] leading-relaxed text-[var(--color-muted)]">{f.v}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

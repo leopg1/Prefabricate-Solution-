@@ -1,0 +1,108 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+
+// cat: garduri | pavaj | monumente · size: feature (mare), tall, wide, normal
+const items = [
+  { src: "/images/gard-decorativ-arcada.png", cat: "garduri", size: "feature", alt: "Gard prefabricat cu textură de piatră și top arcuit decorativ" },
+  { src: "/images/pavaj-placi.png", cat: "pavaj", size: "normal", alt: "Plăci de pavaj din beton" },
+  { src: "/images/monument-inger.png", cat: "monumente", size: "tall", alt: "Monument funerar din praf de marmură cu înger și cruce" },
+  { src: "/images/gard-gri-piatra.png", cat: "garduri", size: "wide", alt: "Gard prefabricat gri cu textură de piatră montat pe teren" },
+  { src: "/images/placare-piatra-casa.png", cat: "pavaj", size: "normal", alt: "Casă cu fațadă placată în piatră decorativă și curte pavată" },
+  { src: "/images/coame-intervale.png", cat: "garduri", size: "normal", alt: "Coame și intervale din beton stivuite în curtea de producție" },
+  { src: "/images/piatra-zet-panou.png", cat: "pavaj", size: "wide", alt: "Panou de piatră decorativă tip ZET cu relief" },
+  { src: "/images/capace-stalpi.png", cat: "garduri", size: "normal", alt: "Capace și pălării din beton pentru stâlpi de gard" },
+  { src: "/images/gard-decorativ-lung.png", cat: "garduri", size: "normal", alt: "Gard prefabricat decorativ pe o lungime mare" },
+  { src: "/images/stalpi-gard.png", cat: "garduri", size: "normal", alt: "Stâlpi de gard din beton cu model decorativ" },
+];
+
+const filters = [
+  { key: "all", label: "Toate" },
+  { key: "garduri", label: "Garduri și stâlpi" },
+  { key: "pavaj", label: "Pavaj și piatră" },
+  { key: "monumente", label: "Monumente" },
+];
+
+const sizeClass: Record<string, string> = {
+  feature: "sm:col-span-2 sm:row-span-2",
+  tall: "sm:row-span-2",
+  wide: "sm:col-span-2",
+  normal: "",
+};
+---
+
+<section id="galerie" class="bg-[var(--color-ink)] py-[clamp(3.5rem,8vw,7.5rem)]">
+  <div class="mx-auto max-w-[1280px] px-5 sm:px-8">
+    <div class="reveal flex flex-col gap-7 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-[34rem]">
+        <SectionLabel num="08" label="Galerie și lucrări" dark />
+        <h2 class="font-display mt-6 text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--color-on-dark)]">
+          Lucrări reale,<br class="hidden sm:block" /> nu randări.
+        </h2>
+      </div>
+      <!-- Filters -->
+      <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Filtrează galeria">
+        {filters.map((f, i) => (
+          <button
+            type="button"
+            class="gallery-filter font-display text-[0.78rem] font-bold uppercase tracking-wide"
+            data-filter={f.key}
+            aria-selected={i === 0 ? "true" : "false"}
+          >{f.label}</button>
+        ))}
+      </div>
+    </div>
+
+    <div id="gallery-grid" class="mt-12 grid auto-rows-[180px] grid-cols-2 gap-3 [grid-auto-flow:row_dense] sm:auto-rows-[210px] lg:grid-cols-4">
+      {items.map((it) => (
+        <figure class={`gallery-item media-zoom group relative overflow-hidden rounded-[4px] ${sizeClass[it.size]}`} data-cat={it.cat}>
+          <img src={it.src} alt={it.alt} class="h-full w-full object-cover" loading="lazy" />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--color-ink-deep)]/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"></div>
+        </figure>
+      ))}
+    </div>
+
+    <p class="reveal mt-8 text-center text-[0.85rem] text-[var(--color-on-dark-muted)]">
+      <!-- [SPAȚIU PENTRU POZE NOI] Adaugă imagini în /public/images și un obiect nou în items[] -->
+      Adăugăm constant lucrări noi. Vrei să vezi un anumit model? <a href="#contact" class="link-underline font-semibold text-[var(--color-bronze-soft)]">Scrie-ne</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .gallery-filter {
+    color: var(--color-on-dark-muted);
+    border: 1px solid var(--color-line-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: color 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+  }
+  .gallery-filter:hover { color: var(--color-on-dark); }
+  .gallery-filter[aria-selected="true"] {
+    color: oklch(0.985 0.004 80);
+    background-color: var(--color-bronze);
+    border-color: var(--color-bronze);
+  }
+  .gallery-item {
+    transition: opacity 0.45s var(--ease-out-quint);
+  }
+  .gallery-item.is-hidden {
+    display: none;
+  }
+</style>
+
+<script>
+  const grid = document.getElementById("gallery-grid");
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".gallery-filter");
+  const items = grid?.querySelectorAll<HTMLElement>(".gallery-item");
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+      items?.forEach((item) => {
+        const show = filter === "all" || item.dataset.cat === filter;
+        item.classList.toggle("is-hidden", !show);
+      });
+    });
+  });
+</script>

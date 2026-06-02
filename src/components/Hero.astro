@@ -1,0 +1,78 @@
+---
+import { site, whatsappLink } from "../data/site";
+
+const trust = [
+  {
+    label: "Producție proprie",
+    note: "Turnăm în atelier, controlăm calitatea",
+    icon: `<path d="M3 21h18M5 21V10l4-3 4 3v11M13 21V7l4-3 2 1.5V21"/>`,
+  },
+  {
+    label: "Transport în toată țara",
+    note: "Livrăm la adresa lucrării",
+    icon: `<path d="M1 3h15v13H1zM16 8h4l3 3v5h-7zM5.5 19a2 2 0 1 0 0-.01M18.5 19a2 2 0 1 0 0-.01"/>`,
+  },
+  {
+    label: "Montaj gard la cerere",
+    note: "Echipă proprie de montaj",
+    icon: `<path d="m14 7 3-3 3 3-3 3M14 7 4 17l-2 5 5-2L17 10M14 7l3 3"/>`,
+  },
+];
+---
+
+<section id="top" class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[var(--color-ink-deep)]">
+  <!-- Background image (REAL: gard decorativ cu arcadă) -->
+  <div class="absolute inset-0 -z-10">
+    <img
+      src="/images/gard-decorativ-arcada.png"
+      alt="Gard prefabricat din beton cu textură de piatră și top arcuit decorativ"
+      class="hero-bg-zoom h-full w-full object-cover object-center"
+      fetchpriority="high"
+    />
+    <!-- Overlays for legibility -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[var(--color-ink-deep)] via-[var(--color-ink-deep)]/85 to-[var(--color-ink-deep)]/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-ink-deep)] via-transparent to-[var(--color-ink-deep)]/60"></div>
+  </div>
+
+  <div class="mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-center px-5 pb-10 pt-[112px] sm:px-8 sm:pt-[120px]">
+    <div class="max-w-[46rem]">
+      <p class="hero-anim flex items-center gap-3 font-mono text-[0.66rem] uppercase leading-relaxed tracking-[0.12em] text-[var(--color-bronze-soft)] sm:text-[0.75rem] sm:tracking-[0.18em]" data-i="0">
+        <span class="hidden h-px w-9 shrink-0 bg-[var(--color-bronze)] sm:block"></span>
+        <span class="min-w-0">Producție proprie · Transport · Montaj la cerere</span>
+      </p>
+
+      <h1 class="hero-anim font-display mt-5 text-[clamp(2.15rem,8vw,5.4rem)] font-black uppercase leading-[0.98] tracking-[-0.02em] text-[var(--color-on-dark)] sm:mt-6 sm:leading-[0.95]" data-i="1">
+        Prefabricate din beton<br class="hidden sm:block" />
+        <span class="text-[var(--color-bronze-soft)]">turnate să reziste.</span>
+      </h1>
+
+      <p class="hero-anim mt-6 max-w-[34rem] text-[1rem] leading-relaxed text-[var(--color-on-dark-muted)] sm:mt-7 sm:text-[1.05rem]" data-i="2">
+        Garduri, pavaj, piatră decorativă și monumente, produse din beton vibrat și aditivat.
+        Rezistență reală și aspect îngrijit, livrate și montate la cerere, oriunde în țară.
+      </p>
+
+      <div class="hero-anim mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5" data-i="3">
+        <a href={whatsappLink("")} target="_blank" rel="noopener" class="btn btn-primary w-full sm:w-auto">
+          Solicită ofertă
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#produse" class="btn btn-outline-dark w-full sm:w-auto">Vezi produsele</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust bar -->
+  <div class="hero-anim relative z-10 border-t border-[var(--color-line-dark)] bg-[var(--color-ink-deep)]/70 backdrop-blur-sm" data-i="4">
+    <div class="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-[var(--color-line-dark)] px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
+      {trust.map((t) => (
+        <div class="flex items-center gap-4 py-5 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--color-bronze-soft)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true" set:html={t.icon} />
+          <div>
+            <p class="font-display text-[0.95rem] font-bold text-[var(--color-on-dark)]">{t.label}</p>
+            <p class="text-[0.8rem] text-[var(--color-on-dark-muted)]">{t.note}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

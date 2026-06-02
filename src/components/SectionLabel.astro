@@ -1,0 +1,15 @@
+---
+interface Props {
+  num: string;
+  label: string;
+  dark?: boolean;
+  class?: string;
+}
+const { num, label, dark = false, class: cls = "" } = Astro.props;
+const labelColor = dark ? "text-[var(--color-on-dark-muted)]" : "text-[var(--color-muted)]";
+---
+<p class={`eyebrow ${labelColor} ${cls}`}>
+  <span class="text-[var(--color-bronze)] font-semibold">{num}</span>
+  <span class="h-px w-7 bg-[var(--color-bronze)] opacity-70"></span>
+  {label}
+</p>

@@ -1,0 +1,134 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Prefabsolution — Prefabricate din beton vibrat și aditivat | Gard, pavaj, piatră decorativă, monumente",
+  description = "Producător de prefabricate din beton vibrat și aditivat în România: gard prefabricat, coame și capace stâlpi, pavaj 3D, piatră decorativă travertin și ZET, monumente funerare. Producție proprie, transport și montaj gard la cerere.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#2a2723" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/images/gard-decorativ-arcada.png" />
+    <meta property="og:locale" content="ro_RO" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap"
+    />
+
+    <!-- LocalBusiness structured data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      name: "Prefabsolution",
+      description: "Producător de prefabricate din beton vibrat și aditivat: gard prefabricat, pavaj 3D, piatră decorativă, monumente funerare. Transport și montaj la cerere.",
+      image: "https://prefabsolution.ro/images/gard-decorativ-arcada.png",
+      telephone: "[DE COMPLETAT TELEFON]",
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "RO",
+        addressLocality: "[DE COMPLETAT LOCALITATE]",
+      },
+      areaServed: "RO",
+    })} />
+  </head>
+  <body>
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <slot />
+
+    <script>
+      // Scroll reveal — with hard failsafe so content can never stay hidden
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reveals = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
+      const showAll = () => reveals.forEach((el) => el.classList.add("is-visible"));
+
+      if (reduce || !("IntersectionObserver" in window)) {
+        showAll();
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
+        );
+        reveals.forEach((el) => io.observe(el));
+        // Failsafe: reveal anything still hidden after the page settles,
+        // so a missed observer callback never leaves a section blank.
+        const sweep = () =>
+          reveals.forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.top < window.innerHeight * 1.1) el.classList.add("is-visible");
+          });
+        window.addEventListener("load", sweep);
+        setTimeout(sweep, 700);
+        setTimeout(showAll, 3000);
+      }
+
+      // Sticky header state + scroll progress bar (batched in one rAF)
+      const header = document.getElementById("site-header");
+      const progress = document.getElementById("scroll-progress");
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const y = window.scrollY;
+        if (header) header.classList.toggle("is-stuck", y > 24);
+        if (progress) {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = max > 0 ? Math.min(y / max, 1) : 0;
+          progress.style.transform = `scaleX(${ratio})`;
+        }
+      };
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+
+      // Mobile menu
+      const toggle = document.getElementById("nav-toggle");
+      const menu = document.getElementById("mobile-menu");
+      const setMenu = (open: boolean) => {
+        if (!menu || !toggle) return;
+        menu.dataset.open = String(open);
+        toggle.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+      };
+      toggle?.addEventListener("click", () => {
+        setMenu(menu?.dataset.open !== "true");
+      });
+      menu?.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => setMenu(false)),
+      );
+    </script>
+  </body>
+</html>

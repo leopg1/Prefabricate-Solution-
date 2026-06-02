@@ -1,0 +1,56 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+
+const uses = [
+  { t: "Alei și curți", d: "Pavaj 3D care suportă mașina și ploaia, cu un model uniform care leagă curtea de casă." },
+  { t: "Fațade și soclu", d: "Piatra travertin și ZET dau căldură și relief pereților exteriori, fără greutatea pietrei naturale." },
+  { t: "Accente de interior", d: "Un perete placat schimbă o cameră întreagă: living, scară, șemineu sau zonă de recepție." },
+];
+---
+
+<section id="pavaj" class="bg-[var(--color-paper)] py-[clamp(3.5rem,8vw,7.5rem)]">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <div class="reveal max-w-[40rem]">
+      <SectionLabel num="04" label="Pavaj și piatră decorativă" />
+      <h2 class="font-display mt-6 text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--color-text)]">
+        Curtea și casa,<br class="hidden sm:block" /> dintr-o singură mână.
+      </h2>
+      <p class="mt-6 text-[1.02rem] leading-relaxed text-[var(--color-muted)]">
+        Imaginează-ți aleea care duce la intrare, soclul casei și peretele din fața ușii vorbind
+        aceeași limbă. Pavajul și piatra decorativă fac asta: o amenajare exterioară care arată
+        gândită, nu adunată din bucăți.
+      </p>
+    </div>
+
+    <!-- Asymmetric image composition -->
+    <div class="reveal mt-12 grid grid-cols-1 gap-3 md:grid-cols-12 md:grid-rows-2" data-delay="1">
+      <!-- REAL: casă placată cu piatră + pavaj -->
+      <figure class="media-zoom relative md:col-span-7 md:row-span-2">
+        <img src="/images/placare-piatra-casa.png" alt="Casă cu fațadă placată în piatră decorativă din beton și curte pavată" class="h-full min-h-[320px] w-full rounded-[4px] object-cover" loading="lazy" />
+        <figcaption class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[var(--color-ink-deep)]/85 to-transparent p-5">
+          <span class="font-display text-sm font-semibold uppercase tracking-wide text-[var(--color-on-dark)]">Placare fațadă + curte pavată</span>
+        </figcaption>
+      </figure>
+      <!-- REAL: pavaj plăci -->
+      <figure class="media-zoom relative md:col-span-5">
+        <img src="/images/pavaj-placi.png" alt="Plăci de pavaj din beton pregătite pentru montaj" class="h-full min-h-[180px] w-full rounded-[4px] object-cover" loading="lazy" />
+        <figcaption class="absolute bottom-0 left-0 bg-[var(--color-ink-deep)]/85 px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-[var(--color-on-dark-muted)]">Pavaj 3D</figcaption>
+      </figure>
+      <!-- REAL: piatra ZET -->
+      <figure class="media-zoom relative md:col-span-5">
+        <img src="/images/piatra-zet-panou.png" alt="Panou de piatră decorativă tip ZET din beton, cu relief" class="h-full min-h-[180px] w-full rounded-[4px] object-cover" loading="lazy" />
+        <figcaption class="absolute bottom-0 left-0 bg-[var(--color-ink-deep)]/85 px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-[var(--color-on-dark-muted)]">Piatră ZET</figcaption>
+      </figure>
+    </div>
+
+    <!-- Uses -->
+    <div class="reveal mt-12 grid grid-cols-1 border-t border-[var(--color-line)] sm:grid-cols-3 sm:gap-x-10 sm:pt-10" data-delay="2">
+      {uses.map((u, i) => (
+        <div class={`py-6 sm:py-0 ${i > 0 ? "border-t border-[var(--color-line)] sm:border-l sm:border-t-0 sm:pl-10" : ""}`}>
+          <h3 class="font-display text-[1.15rem] font-bold text-[var(--color-text)]">{u.t}</h3>
+          <p class="mt-2.5 text-[0.92rem] leading-[1.7] text-[var(--color-muted)]">{u.d}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

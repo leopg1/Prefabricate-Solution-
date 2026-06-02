@@ -1,0 +1,38 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+
+// NOTĂ: acestea sunt formulări generale, oneste, NU testimoniale inventate.
+// Când ai recenzii reale (Google, Facebook), înlocuiește-le aici cu nume + sursă.
+const points = [
+  "Că primesc un preț clar de la început, fără costuri care apar pe parcurs.",
+  "Că nu trebuie să caute separat transport și montaj, le rezolvăm noi.",
+  "Că gardul arată la fel de bine și după ce trec sezoanele.",
+];
+---
+
+<section id="incredere" class="bg-[var(--color-mineral)] py-[clamp(3.5rem,8vw,7.5rem)]">
+  <div class="mx-auto max-w-[1100px] px-5 sm:px-8">
+    <div class="reveal max-w-[40rem]">
+      <SectionLabel num="09" label="Ce apreciază clienții" />
+      <h2 class="font-display mt-6 text-[clamp(1.9rem,4.4vw,3.2rem)] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-[var(--color-text)]">
+        Lucruri simple, pe<br class="hidden sm:block" /> care le auzim des.
+      </h2>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[5px] border border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-3">
+      {points.map((p, i) => (
+        <blockquote class="reveal flex flex-col justify-between gap-6 bg-[var(--color-paper)] p-7 sm:p-8" data-delay={String(i)}>
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="var(--color-bronze)" opacity="0.85" aria-hidden="true">
+            <path d="M9.5 6C6.5 7.5 5 10 5 13v5h6v-6H8c0-2 .8-3.4 2.6-4.4L9.5 6Zm9 0c-3 1.5-4.5 4-4.5 7v5h6v-6h-3c0-2 .8-3.4 2.6-4.4L18.5 6Z"/>
+          </svg>
+          <p class="font-display text-[1.18rem] font-semibold leading-snug text-[var(--color-text)]">{p}</p>
+        </blockquote>
+      ))}
+    </div>
+
+    <p class="reveal mt-7 text-[0.85rem] text-[var(--color-muted)]">
+      <!-- [DE COMPLETAT] Înlocuiește cu recenzii reale când le ai (Google / Facebook), cu nume și localitate. -->
+      Formulări bazate pe ce ne spun clienții. Recenziile reale se adaugă pe măsură ce le primim.
+    </p>
+  </div>
+</section>

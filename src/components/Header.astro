@@ -1,0 +1,147 @@
+---
+import { site, whatsappLink } from "../data/site";
+
+const nav = [
+  { label: "Produse", href: "#produse" },
+  { label: "Garduri", href: "#garduri" },
+  { label: "Pavaj & Piatră", href: "#pavaj" },
+  { label: "Monumente", href: "#monumente" },
+  { label: "Galerie", href: "#galerie" },
+  { label: "Contact", href: "#contact" },
+];
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-500"
+  data-stuck="false"
+>
+  <div class="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-6 px-5 sm:px-8">
+    <!-- Wordmark -->
+    <a href="#top" class="group flex items-center gap-2.5" aria-label="Prefabsolution — acasă">
+      <span class="flex h-8 w-8 items-center justify-center rounded-[5px] bg-[var(--color-bronze)]">
+        <svg width="18" height="18" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="5" y="8" width="9" height="6" rx="1" fill="#fff" opacity=".95"/>
+          <rect x="17" y="8" width="9" height="6" rx="1" fill="#fff" opacity=".55"/>
+          <rect x="5" y="17" width="9" height="6" rx="1" fill="#fff" opacity=".55"/>
+          <rect x="17" y="17" width="9" height="6" rx="1" fill="#fff" opacity=".95"/>
+        </svg>
+      </span>
+      <span class="font-display text-[1.12rem] font-extrabold tracking-tight text-[var(--color-on-dark)]">
+        Prefab<span class="text-[var(--color-bronze-soft)]">solution</span>
+      </span>
+    </a>
+
+    <!-- Desktop nav -->
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Navigație principală">
+      {nav.map((item) => (
+        <a
+          href={item.href}
+          class="link-underline text-[0.86rem] font-medium text-[var(--color-on-dark-muted)] transition-colors hover:text-[var(--color-on-dark)]"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-2.5">
+      <!-- Desktop: phone + full CTA -->
+      <a
+        href={site.phoneHref}
+        class="hidden items-center gap-2 text-[0.86rem] font-semibold text-[var(--color-on-dark)] lg:flex"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.36 1.86.7 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.27a2 2 0 0 1 2.11-.45c.88.34 1.8.57 2.74.7A2 2 0 0 1 22 16.92Z"/>
+        </svg>
+        <span class="tabular-nums">{site.phoneDisplay}</span>
+      </a>
+      <a href={whatsappLink("")} target="_blank" rel="noopener" class="btn btn-primary hidden !px-4 !py-2.5 text-[0.78rem] lg:inline-flex">
+        Solicită ofertă
+      </a>
+
+      <!-- Mobile: compact WhatsApp icon button -->
+      <a
+        href={whatsappLink("")}
+        target="_blank"
+        rel="noopener"
+        class="flex h-10 w-10 items-center justify-center rounded-[4px] bg-[var(--color-bronze)] text-[oklch(0.985_0.004_80)] transition-colors hover:bg-[var(--color-bronze-deep)] lg:hidden"
+        aria-label="Scrie pe WhatsApp"
+      >
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.13c-.24.68-1.4 1.3-1.92 1.34-.49.04-.96.21-3.29-.69-2.77-1.09-4.55-3.91-4.69-4.09-.14-.18-1.13-1.5-1.13-2.86s.71-2.03.97-2.31c.24-.27.53-.34.71-.34l.51.01c.16.01.39-.06.61.47.24.55.79 1.91.86 2.05.07.14.12.3.02.48-.62 1.21-1.28 1.16-.95 1.73.49.84 1.08 1.39 1.86 1.95.63.46 1.15.6 1.33.69.18.09.41.07.56-.04.18-.13.7-.6.89-.83.21-.27.41-.21.68-.11.27.09 1.7.8 1.99.95.29.14.48.21.55.32.07.12.07.66-.17 1.34Z"/></svg>
+      </a>
+
+      <!-- Mobile toggle -->
+      <button
+        id="nav-toggle"
+        type="button"
+        class="flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--color-line-dark)] text-[var(--color-on-dark)] lg:hidden"
+        aria-label="Deschide meniul"
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    data-open="false"
+    class="mobile-menu lg:hidden"
+  >
+    <nav class="flex flex-col gap-1 px-6 pb-8 pt-2" aria-label="Navigație mobil">
+      {nav.map((item) => (
+        <a href={item.href} class="border-b border-[var(--color-line-dark)] py-4 font-display text-lg font-semibold text-[var(--color-on-dark)]">
+          {item.label}
+        </a>
+      ))}
+      <div class="mt-5 flex flex-col gap-3">
+        <a href={site.phoneHref} class="btn btn-outline-dark w-full">Sună: {site.phoneDisplay}</a>
+        <a href={whatsappLink("")} target="_blank" rel="noopener" class="btn btn-primary w-full">Scrie pe WhatsApp</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* Slide-down entrance on load */
+  @keyframes header-in {
+    from { opacity: 0; transform: translateY(-100%); }
+    to { opacity: 1; transform: none; }
+  }
+  #site-header {
+    animation: header-in 0.7s var(--ease-out-quint) both;
+  }
+
+  /* Solid from the start — never transparent. A subtle hairline on scroll. */
+  #site-header {
+    background-color: var(--color-ink-deep);
+    border-bottom: 1px solid transparent;
+  }
+  #site-header.is-stuck {
+    background-color: color-mix(in oklch, var(--color-ink-deep) 94%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom-color: var(--color-line-dark);
+    box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.7);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #site-header { animation: none; }
+  }
+
+  .mobile-menu {
+    overflow: hidden;
+    max-height: 0;
+    background-color: var(--color-ink-deep);
+    border-top: 1px solid transparent;
+    transition: max-height 0.5s var(--ease-out-quint), border-color 0.3s ease;
+  }
+  .mobile-menu[data-open="true"] {
+    max-height: 32rem;
+    border-color: var(--color-line-dark);
+  }
+</style>
