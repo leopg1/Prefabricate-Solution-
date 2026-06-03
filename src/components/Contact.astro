@@ -1,31 +1,20 @@
 ---
 import SectionLabel from "./SectionLabel.astro";
 import { site, whatsappLink } from "../data/site";
-
-const products = [
-  "Gard prefabricat",
-  "Coame / intervale / capace stâlpi",
-  "Pavaj 3D",
-  "Piatră decorativă travertin",
-  "Piatră decorativă ZET",
-  "Monument funerar",
-  "Transport și montaj",
-  "Altceva",
-];
 ---
 
 <section id="contact" class="bg-[var(--color-paper)] py-[clamp(3.5rem,8vw,7.5rem)]">
   <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
-    <div class="grid gap-x-16 gap-y-12 lg:grid-cols-12">
+    <div class="grid items-stretch gap-x-16 gap-y-10 lg:grid-cols-12">
       <!-- Contact details -->
       <div class="reveal lg:col-span-5">
-        <SectionLabel num="10" label="Contact" />
+        <SectionLabel num="11" label="Contact" />
         <h2 class="font-display mt-6 text-[clamp(2rem,4.6vw,3.2rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--color-text)]">
           Vorbește cu noi.
         </h2>
         <p class="mt-5 max-w-[30rem] text-[0.98rem] leading-relaxed text-[var(--color-muted)]">
-          Cel mai rapid răspuns îl primești pe telefon sau WhatsApp. Dacă preferi, completează
-          formularul și revenim noi la tine.
+          Cel mai rapid răspuns îl primești pe telefon sau WhatsApp. Sună-ne sau scrie-ne un
+          mesaj cu ce te interesează și revenim cu o ofertă.
         </p>
 
         <dl class="mt-9 space-y-px overflow-hidden rounded-[5px] border border-[var(--color-line)] bg-[var(--color-line)]">
@@ -47,90 +36,29 @@ const products = [
           </div>
         </dl>
 
-        <!-- Hartă -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={site.phoneHref} class="btn btn-primary">
+            Sună acum
+          </a>
+          <a href={whatsappLink("Bună ziua! Aș dori o ofertă.")} target="_blank" rel="noopener" class="btn btn-outline">
+            Scrie pe WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Hartă -->
+      <div class="reveal lg:col-span-7" data-delay="1">
         {site.mapsEmbed ? (
-          <div class="mt-4 overflow-hidden rounded-[5px] border border-[var(--color-line)]">
-            <iframe src={site.mapsEmbed} class="h-56 w-full" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Locație Prefabsolution"></iframe>
+          <div class="h-full min-h-[20rem] overflow-hidden rounded-[5px] border border-[var(--color-line)]">
+            <iframe src={site.mapsEmbed} class="h-full min-h-[20rem] w-full" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Locație Prefabsolution"></iframe>
           </div>
         ) : (
-          <div class="mt-4 flex h-40 items-center justify-center rounded-[5px] border border-dashed border-[var(--color-line)] bg-[var(--color-mineral)] text-center text-[0.82rem] text-[var(--color-muted)]">
+          <div class="flex h-full min-h-[20rem] items-center justify-center rounded-[5px] border border-dashed border-[var(--color-line)] bg-[var(--color-mineral)] text-center text-[0.82rem] text-[var(--color-muted)]">
             {/* [HARTĂ DE COMPLETAT] Pune linkul de embed din Google Maps în src/data/site.ts → mapsEmbed */}
             Hartă Google Maps · adaugă linkul de embed în site.ts
           </div>
         )}
       </div>
-
-      <!-- Form -->
-      <div class="reveal lg:col-span-7" data-delay="1">
-        <form id="contact-form" class="rounded-[6px] border border-[var(--color-line)] bg-[var(--color-mineral)] p-6 sm:p-9">
-          <p class="font-display text-[1.25rem] font-bold text-[var(--color-text)]">Cere o ofertă</p>
-          <p class="mt-1.5 text-[0.88rem] text-[var(--color-muted)]">Completezi în 30 de secunde. Mesajul se trimite direct pe WhatsApp.</p>
-
-          <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <label class="flex flex-col gap-2">
-              <span class="text-[0.8rem] font-semibold text-[var(--color-text)]">Nume</span>
-              <input name="nume" type="text" required autocomplete="name" placeholder="Numele tău" class="field" />
-            </label>
-            <label class="flex flex-col gap-2">
-              <span class="text-[0.8rem] font-semibold text-[var(--color-text)]">Telefon</span>
-              <input name="telefon" type="tel" required autocomplete="tel" placeholder="07XX XXX XXX" class="field" />
-            </label>
-            <label class="flex flex-col gap-2 sm:col-span-2">
-              <span class="text-[0.8rem] font-semibold text-[var(--color-text)]">Ce te interesează</span>
-              <select name="produs" class="field">
-                {products.map((p) => <option value={p}>{p}</option>)}
-              </select>
-            </label>
-            <label class="flex flex-col gap-2 sm:col-span-2">
-              <span class="text-[0.8rem] font-semibold text-[var(--color-text)]">Detalii (opțional)</span>
-              <textarea name="mesaj" rows="4" placeholder="Lungime gard, suprafață curte, localitate, când ai nevoie..." class="field resize-none"></textarea>
-            </label>
-          </div>
-
-          <button type="submit" class="btn btn-primary mt-7 w-full sm:w-auto">
-            Trimite pe WhatsApp
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <p class="mt-4 text-[0.78rem] text-[var(--color-muted)]">Apăsând trimite, se deschide WhatsApp cu mesajul completat. Nu salvăm datele pe site.</p>
-        </form>
-      </div>
     </div>
   </div>
 </section>
-
-<style>
-  .field {
-    width: 100%;
-    background-color: var(--color-paper);
-    border: 1px solid var(--color-line);
-    border-radius: 4px;
-    padding: 0.7rem 0.85rem;
-    font-size: 0.95rem;
-    color: var(--color-text);
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-  .field::placeholder { color: var(--color-muted); opacity: 0.7; }
-  .field:focus {
-    outline: none;
-    border-color: var(--color-bronze);
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-bronze) 18%, transparent);
-  }
-</style>
-
-<script is:inline define:vars={{ waBase: `https://wa.me/${site.whatsappNumber}` }}>
-  const form = document.getElementById("contact-form");
-  form?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const lines = [
-      "Bună ziua! Aș dori o ofertă.",
-      `Nume: ${data.get("nume") || "-"}`,
-      `Telefon: ${data.get("telefon") || "-"}`,
-      `Interesat de: ${data.get("produs") || "-"}`,
-    ];
-    const mesaj = (data.get("mesaj") || "").toString().trim();
-    if (mesaj) lines.push(`Detalii: ${mesaj}`);
-    const url = `${waBase}?text=${encodeURIComponent(lines.join("\n"))}`;
-    window.open(url, "_blank", "noopener");
-  });
-</script>

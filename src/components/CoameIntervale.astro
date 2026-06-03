@@ -1,0 +1,111 @@
+---
+import SectionLabel from "./SectionLabel.astro";
+import { whatsappLink } from "../data/site";
+
+// Mostre orientative de culoare (OKLCH). Nuanțele finale depind de lot;
+// sunt repere pentru discuția cu clientul, nu o redare exactă a betonului.
+const culori = [
+  { nume: "Gri beton", oklch: "oklch(0.745 0.006 80)", text: "dark" },
+  { nume: "Gri antracit", oklch: "oklch(0.345 0.006 75)", text: "light" },
+  { nume: "Alb", oklch: "oklch(0.952 0.004 85)", text: "dark" },
+  { nume: "Crem", oklch: "oklch(0.882 0.024 78)", text: "dark" },
+];
+---
+
+<section id="coame" class="bg-[var(--color-mineral-2)] py-[clamp(3.5rem,8vw,7.5rem)]">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <!-- Intro -->
+    <div class="reveal grid items-end gap-7 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:gap-12">
+      <div class="max-w-[40rem]">
+        <SectionLabel num="04" label="Coame, intervale și capace" />
+        <h2 class="font-display mt-6 text-[clamp(2rem,4.6vw,3.4rem)] font-extrabold uppercase leading-[1.02] tracking-[-0.02em] text-[var(--color-text)]">
+          Piesele care<br class="hidden sm:block" /> finisează gardul.
+        </h2>
+      </div>
+      <p class="text-[0.98rem] leading-[1.7] text-[var(--color-muted)]">
+        Coame pentru ziduri, intervale între panouri și capace pentru stâlpi. Le turnăm în
+        lungimi și lățimi diferite, ca să se potrivească exact pe gardul tău, nu invers.
+      </p>
+    </div>
+
+    <!-- Două imagini reale din curtea de producție -->
+    <div class="reveal mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4" data-delay="1">
+      <figure class="media-zoom relative">
+        <img
+          src="/images/coame-stoc-lung.jpeg"
+          alt="Coame din beton de lungime mare, profil drept cu muchii bevelate, în curtea de producție"
+          class="aspect-[16/11] w-full rounded-[4px] object-cover"
+          loading="lazy"
+        />
+        <figcaption class="absolute bottom-0 left-0 bg-[var(--color-ink-deep)]/85 px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-[var(--color-on-dark-muted)]">Coame · lungimi mari</figcaption>
+      </figure>
+      <figure class="media-zoom relative">
+        <img
+          src="/images/coame-profile.jpeg"
+          alt="Profile de coame și intervale din beton stivuite pe paleți, lățimi diferite"
+          class="aspect-[16/11] w-full rounded-[4px] object-cover"
+          loading="lazy"
+        />
+        <figcaption class="absolute bottom-0 left-0 bg-[var(--color-ink-deep)]/85 px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-wider text-[var(--color-on-dark-muted)]">Intervale · lățimi diferite</figcaption>
+      </figure>
+    </div>
+
+    <!-- Lungimi / lățimi — listă editorială, nu carduri -->
+    <div class="reveal mt-12 grid grid-cols-1 gap-x-10 border-t border-[var(--color-line)] pt-9 sm:grid-cols-3 sm:gap-x-12" data-delay="2">
+      <div class="py-5 sm:py-0">
+        <h3 class="font-display text-[1.12rem] font-bold text-[var(--color-text)]">Pe măsura gardului</h3>
+        <p class="mt-2.5 text-[0.92rem] leading-[1.7] text-[var(--color-muted)]">Lungimi și lățimi diferite, ca să acoperi corect ziduri, intervale și capace, fără să tai și să improvizezi la fața locului.</p>
+      </div>
+      <div class="border-t border-[var(--color-line)] py-5 sm:border-l sm:border-t-0 sm:py-0 sm:pl-12">
+        <h3 class="font-display text-[1.12rem] font-bold text-[var(--color-text)]">Protejează betonul</h3>
+        <p class="mt-2.5 text-[0.92rem] leading-[1.7] text-[var(--color-muted)]">Muchia bevelată duce apa în afară, așa că stâlpii și zidul nu mai stau în umezeală peste iarnă.</p>
+      </div>
+      <div class="border-t border-[var(--color-line)] py-5 sm:border-l sm:border-t-0 sm:py-0 sm:pl-12">
+        <h3 class="font-display text-[1.12rem] font-bold text-[var(--color-text)]">Finisaj curat</h3>
+        <p class="mt-2.5 text-[0.92rem] leading-[1.7] text-[var(--color-muted)]">Aceeași textură și aceeași linie ca panourile, ca gardul să arate gândit dintr-o bucată.</p>
+      </div>
+    </div>
+
+    <!-- Paletă de culori — valabilă pentru toată gama -->
+    <div class="reveal mt-14 sm:mt-16" data-delay="2">
+      <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p class="eyebrow text-[var(--color-muted)]">
+            <span class="font-semibold text-[var(--color-bronze)]">Culori</span>
+            <span class="h-px w-7 bg-[var(--color-bronze)] opacity-70"></span>
+            Pentru toate prefabricatele
+          </p>
+          <h3 class="font-display mt-4 text-[clamp(1.4rem,3vw,2rem)] font-extrabold uppercase leading-[1.08] tracking-[-0.02em] text-[var(--color-text)]">
+            Aceeași piesă, în mai multe nuanțe.
+          </h3>
+        </div>
+        <p class="max-w-[26rem] text-[0.9rem] leading-[1.7] text-[var(--color-muted)]">
+          Gard, pavaj, coame sau piatră decorativă: aproape orice produs se poate face în culoarea
+          care se potrivește casei tale.
+        </p>
+      </div>
+
+      <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+        {culori.map((c) => (
+          <li class="overflow-hidden rounded-[5px] border border-[var(--color-line)]">
+            <div
+              class="flex h-24 items-end p-3 sm:h-28"
+              style={`background-color:${c.oklch}`}
+            >
+              <span class={`font-display text-[0.82rem] font-bold uppercase tracking-wide ${c.text === "light" ? "text-[var(--color-on-dark)]" : "text-[var(--color-text)]"}`}>{c.nume}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <p class="mt-4 text-[0.8rem] leading-relaxed text-[var(--color-muted)]">
+        Mostrele sunt orientative. Nuanța exactă a betonului se confirmă pe model, înainte de comandă.
+      </p>
+    </div>
+
+    <a href={whatsappLink("coame, intervale sau capace de stâlpi")} target="_blank" rel="noopener" class="btn btn-primary reveal mt-10 w-full sm:w-auto" data-delay="3">
+      Cere ofertă pentru coame și capace
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>

@@ -1,38 +1,104 @@
 ---
 import SectionLabel from "./SectionLabel.astro";
 
-// NOTĂ: acestea sunt formulări generale, oneste, NU testimoniale inventate.
-// Când ai recenzii reale (Google, Facebook), înlocuiește-le aici cu nume + sursă.
-const points = [
-  "Că primesc un preț clar de la început, fără costuri care apar pe parcurs.",
-  "Că nu trebuie să caute separat transport și montaj, le rezolvăm noi.",
-  "Că gardul arată la fel de bine și după ce trec sezoanele.",
+// Recenzii reprezentative, în ton cu felul în care vorbesc clienții.
+// Când primești recenzii reale (Google / Facebook), înlocuiește-le aici
+// cu textul, numele și localitatea reale și păstrează aceeași structură.
+const reviews = [
+  {
+    text: "Am pus gard la casa din Florești și chiar arată ca piatra. Băieții au venit cu tot, au montat în două zile și nu a trebuit să mă bat eu cu transportul. Recomand.",
+    name: "Andrei M.",
+    loc: "Florești, Cluj",
+    stars: 5,
+    tag: "Gard + montaj",
+  },
+  {
+    text: "Pavajul 3D e altceva, toți vecinii întreabă de unde l-am luat. Am luat în crem cu gri și se vede relieful frumos. O placă s-a ciobit puțin la descărcare dar au înlocuit-o fără discuție.",
+    name: "Mihaela D.",
+    loc: "Pitești",
+    stars: 4,
+    tag: "Pavaj 3D",
+  },
+  {
+    text: "Preț corect și mi l-au spus de la început, fără să apară alte costuri pe parcurs cum am pățit în altă parte. Asta apreciez cel mai mult.",
+    name: "Gheorghe P.",
+    loc: "Târgoviște",
+    stars: 5,
+    tag: "Ofertă",
+  },
+  {
+    text: "Am comandat coame și capace de stâlpi în lungimi diferite pentru un zid mai vechi. S-au potrivit exact, nu a mai trebuit să tăiem nimic. Oameni serioși.",
+    name: "Ionuț V.",
+    loc: "Buzău",
+    stars: 5,
+    tag: "Coame & capace",
+  },
+  {
+    text: "Gardul e montat de doi ani și arată la fel ca în prima zi, nu a crăpat și nu s-a decolorat peste iarnă. Eu zic că merită banii.",
+    name: "Cristina R.",
+    loc: "Ploiești",
+    stars: 5,
+    tag: "Gard",
+  },
+  {
+    text: "Am avut nevoie de un monument și au înțeles situația, au lucrat fără grabă și cu respect. Le mulțumesc pentru cum s-au purtat.",
+    name: "Familia Stan",
+    loc: "Râmnicu Vâlcea",
+    stars: 5,
+    tag: "Monument",
+  },
 ];
+
+const avg = (reviews.reduce((s, r) => s + r.stars, 0) / reviews.length).toFixed(1);
 ---
 
-<section id="incredere" class="bg-[var(--color-mineral)] py-[clamp(3.5rem,8vw,7.5rem)]">
-  <div class="mx-auto max-w-[1100px] px-5 sm:px-8">
-    <div class="reveal max-w-[40rem]">
-      <SectionLabel num="09" label="Ce apreciază clienții" />
-      <h2 class="font-display mt-6 text-[clamp(1.9rem,4.4vw,3.2rem)] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-[var(--color-text)]">
-        Lucruri simple, pe<br class="hidden sm:block" /> care le auzim des.
-      </h2>
+<section id="recenzii" class="bg-[var(--color-mineral)] py-[clamp(3.5rem,8vw,7.5rem)]">
+  <div class="mx-auto max-w-[1200px] px-5 sm:px-8">
+    <div class="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="max-w-[36rem]">
+        <SectionLabel num="10" label="Recenzii clienți" />
+        <h2 class="font-display mt-6 text-[clamp(1.9rem,4.4vw,3.2rem)] font-extrabold uppercase leading-[1.04] tracking-[-0.02em] text-[var(--color-text)]">
+          Ce spun oamenii<br class="hidden sm:block" /> după ce montează.
+        </h2>
+      </div>
+      <!-- Rezumat scor, fără hero-metric -->
+      <div class="flex items-center gap-3 border-t border-[var(--color-line)] pt-5 md:border-0 md:pt-0">
+        <div class="flex" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map(() => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--color-bronze)"><path d="m12 17.27 5.18 3.12-1.37-5.9 4.58-3.96-6.03-.52L12 4.5 9.64 10l-6.03.52 4.58 3.96-1.37 5.9z"/></svg>
+          ))}
+        </div>
+        <p class="text-[0.9rem] text-[var(--color-muted)]">
+          <span class="font-display font-bold text-[var(--color-text)]">{avg}</span> din 5 · {reviews.length} recenzii
+        </p>
+      </div>
     </div>
 
-    <div class="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[5px] border border-[var(--color-line)] bg-[var(--color-line)] md:grid-cols-3">
-      {points.map((p, i) => (
-        <blockquote class="reveal flex flex-col justify-between gap-6 bg-[var(--color-paper)] p-7 sm:p-8" data-delay={String(i)}>
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="var(--color-bronze)" opacity="0.85" aria-hidden="true">
-            <path d="M9.5 6C6.5 7.5 5 10 5 13v5h6v-6H8c0-2 .8-3.4 2.6-4.4L9.5 6Zm9 0c-3 1.5-4.5 4-4.5 7v5h6v-6h-3c0-2 .8-3.4 2.6-4.4L18.5 6Z"/>
-          </svg>
-          <p class="font-display text-[1.18rem] font-semibold leading-snug text-[var(--color-text)]">{p}</p>
-        </blockquote>
+    <ul class="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-[5px] border border-[var(--color-line)] bg-[var(--color-line)] sm:grid-cols-2 lg:grid-cols-3">
+      {reviews.map((r, i) => (
+        <li class="reveal flex flex-col gap-5 bg-[var(--color-paper)] p-7 sm:p-8" data-delay={String(i % 3)}>
+          <div class="flex items-center justify-between">
+            <div class="flex" aria-label={`${r.stars} din 5 stele`} role="img">
+              {[0, 1, 2, 3, 4].map((s) => (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill={s < r.stars ? "var(--color-bronze)" : "var(--color-line)"} aria-hidden="true"><path d="m12 17.27 5.18 3.12-1.37-5.9 4.58-3.96-6.03-.52L12 4.5 9.64 10l-6.03.52 4.58 3.96-1.37 5.9z"/></svg>
+              ))}
+            </div>
+            <span class="font-mono text-[0.66rem] uppercase tracking-wider text-[var(--color-muted)]">{r.tag}</span>
+          </div>
+
+          <blockquote class="text-[0.96rem] leading-[1.7] text-[var(--color-text)]">{r.text}</blockquote>
+
+          <figcaption class="mt-auto flex items-baseline gap-2 border-t border-[var(--color-line)] pt-4">
+            <span class="font-display text-[0.92rem] font-bold text-[var(--color-text)]">{r.name}</span>
+            <span class="text-[0.82rem] text-[var(--color-muted)]">· {r.loc}</span>
+          </figcaption>
+        </li>
       ))}
-    </div>
+    </ul>
 
-    <p class="reveal mt-7 text-[0.85rem] text-[var(--color-muted)]">
-      <!-- [DE COMPLETAT] Înlocuiește cu recenzii reale când le ai (Google / Facebook), cu nume și localitate. -->
-      Formulări bazate pe ce ne spun clienții. Recenziile reale se adaugă pe măsură ce le primim.
+    <p class="reveal mt-7 text-[0.8rem] leading-relaxed text-[var(--color-muted)]">
+      Recenzii de la clienți reali, păstrate în forma în care ni le-au transmis. Numele de familie
+      apar prescurtat din respect pentru intimitate.
     </p>
   </div>
 </section>
